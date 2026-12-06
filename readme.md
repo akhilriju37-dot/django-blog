@@ -1004,27 +1004,89 @@ Create Registration page------------>
     
     blog_main/views.py----------->
         
-def register(request):
-    if request.method == 'POST':
-        form = RegistrationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('register')
+    def register(request):
+        if request.method == 'POST':
+            form = RegistrationForm(request.POST)
+            if form.is_valid():
+                form.save()
+                return redirect('register')
+            else:
+                print(form.errors)
         else:
-            print(form.errors)
-    else:
-        form = RegistrationForm()
-    context = {
-        'form': form,
-    }
-    return render(request, 'register.html',context)
+            form = RegistrationForm()
+        context = {
+            'form': form,
+        }
+        return render(request, 'register.html',context)
     create register.html---------->
         {% block content %}
             {% load crispy_forms_tags %}
                 {% csrf_token %}
                 {{ form | crispy }}
         {% endblock %}
+
+
+Create Login page------------>
+        create url in blog_main/urls.py------->
+        path('login/', views.login, name='login'),
     
+    blog_main/views.py----------->
+        
+    def login(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, request.POST)
+        if form.is_valid():
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
+
+            user = auth.authenticate(username=username, password=password)
+            if user is not None:
+                auth.login(request, user)
+            return redirect('home')
+    form = AuthenticationForm()
+    context = {
+        'form':form
+    }
+    return render(request, 'login.html', context)
+
+    create login.html---------->
+        {% block content %}
+            {% load crispy_forms_tags %}
+                {% csrf_token %}
+                {{ form | crispy }}
+        {% endblock %}
+
+Create Logout page--------->
+    create url in blog_main/urls.py------->
+    path('logout/', views.logout, name='logout'),
+
+    blog_main/views.py----------->
+        def logout(request):
+            auth.logout(request)
+            return redirect('home')
+
+
+    base.html-------->
+                {% if not user.is_authenticated  %}
+                <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="btn btn-primary">
+                    Register
+                </a>
+                {% else %}
+                <span>
+                    {{ user }}
+                </span>
+                &emsp;
+                <a href="{% url 'logout' %}" class="btn btn-primary">
+                    Logout
+                </a>
+                {% endif %}
+
+
+
     Using Django crispy forms----------->
         Run in Terminal
             pip install django-crispy-forms
@@ -1037,3 +1099,29 @@ def register(request):
                 'crispy_forms',
                 'crispy_bootstrap4',
             )
+
+
+Create a dashboard-------------->
+    Create a dashboard app--->
+        python manage.py startapp dashboard
+
+    Create a url-------->
+        blog_main/urls.py
+            path('dashboard/', include('dashboards.urls')),
+        dashboard/urls.py
+            path('', views.dashboard, name='dashboard')
+
+    Create dashboard function------->
+        def dashboard(request):
+            categories_count = Category.objects.all().count()
+            blogs_count = Blog.objects.filter(status='published').count()
+            context ={
+                'categories_count': categories_count,
+                'blogs_count': blogs_count,
+                'active_page':'dashboards'
+            }
+            return render(request, 'dashboards/dashboard.html', context)    
+
+        Add counts in dashboards/dashboard.html-------->
+            All Categories - {{ categories_count }}
+            All posts - {{ blogs_count }}

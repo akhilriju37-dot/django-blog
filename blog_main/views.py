@@ -34,7 +34,7 @@ def register(request):
     context = {
         'form': form,
     }
-    return render(request, 'register.html',context)
+    return render(request, 'register.html', context)
 
 def login(request):
     if request.method == 'POST':

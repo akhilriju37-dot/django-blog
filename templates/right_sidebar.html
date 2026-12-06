@@ -1,0 +1,63 @@
+<!-- RIGHT SIDE: SIDEBAR -->
+        
+        <aside class="col-lg-4">
+
+            <!-- Categories -->
+
+            <div class="sidebar-box mb-4">
+
+                <h5>Categories</h5>
+
+                <ul class="list-group list-group-flush">
+
+                    {% for cat in categories %}
+
+                    <li class="list-group-item">
+
+                        <a href="{% url 'post_by_category' cat.id %}">
+                            {{ cat.category_name }}
+                        </a>
+
+                    </li>
+
+                    {% empty %}
+
+                    <li class="list-group-item">
+                        No categories available.
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            <!-- About MyBlog -->
+
+            <div class="sidebar-box">
+
+                <h5>{{ about.about_heading }}</h5>
+
+                <p>
+                    {{ about.about_description }}
+                </p>
+
+            </div>
+            {% if social_links %}
+            <div class="sidebar-box">
+                <h5>Folow Us</h5>
+                {% for i in social_links %}
+
+                <a href="{{ i.link }}" target="_blank">
+                <h6>
+                    {{ i.platform }}
+                </h6>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </aside>
+       
+        
+    </div>
+</div>

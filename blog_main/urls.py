@@ -26,10 +26,15 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('category/', include('blogs.urls')),
     path('blog/<slug:slug>/', BlogsViews.blogs, name='blogs'),
+    # Search endpoint
     path('blogs/search/',BlogsViews.search, name='search'),
+    
     path('register/', views.register, name='register'),
     path('login/', views.login, name='login'),
     path('logout/', views.logout, name='logout'),
+
+    # Dashboards
+    path('dashboard/', include('dashboards.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(
