@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <div class="row">
+        {% include 'dashboards/sidebar.html' %}
+
+        <!-- Right Side Content -->
+    <div class="col-md-9">
+        <div class="d-flex justify-content-between align-items-center mb-2"">
+        <h2 class="mb-0">All Posts</h2>
+        <a href="{% url 'add_post' %}" class="btn btn-dark text-right">Add New</a>
+        </div>
+
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Featured</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                {% for post in posts %}
+                <tr>
+                <th> {{ forloop.counter }} </th>
+                <td> {{ post }} </td>
+                <td> {{ post.category.category_name }} </td>
+                <td> {{ post.author }} </td>
+                <td> {{ post.status }} </td>
+                <td> {{ post.is_featured }} </td>
+                <td>
+                    <a href=""><i class="fa fa-edit text-success"></i></a>
+                    &nbsp;
+                    <a href=""><i class="fa fa-trash text-danger"></i></a>
+                </td>
+                </tr>
+                {% endfor %}
+                
+            </tbody>
+        </table>
+    
+    </div>
+    </div>
+    
+
+{% endblock %}
