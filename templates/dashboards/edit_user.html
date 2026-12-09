@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+
+    <div class="row">
+        {% include 'dashboards/sidebar.html' %}
+
+   <!-- Right Side Content -->
+    <div class="col-md-9">
+        {% if perms.auth.view_user %}
+        <h2>Edit Blog Post</h2>
+        <form action="{% url 'edit_user' user.id %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form | crispy }}
+            <br>
+            <button type="submit" class="btn btn-primary">
+                Submit
+            </button>
+        </form>
+        {% else %}
+        <h5> You have doesn't View This Page </h5>
+        {% endif %}
+    </div>
+    </div>
+{% endblock %}
