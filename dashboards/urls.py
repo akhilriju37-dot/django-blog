@@ -11,9 +11,6 @@ urlpatterns = [
     #Posts
     path('posts', views.posts, name='posts'),
     path('posts/add', views.add_post, name='add_post'),
-<<<<<<< HEAD
-    # path('posts/edit/<int:pk>', views.edit_post, name='edit_post'),
-=======
     path('posts/edit/<int:pk>/', views.edit_post, name='edit_post'),
     path('posts/delete/<int:pk>/', views.delete_post, name='delete_post'),
 
@@ -23,5 +20,4 @@ urlpatterns = [
     path('users/edit/<int:pk>/', views.edit_user, name='edit_user'),
     path('users/delete/<int:pk>/', views.delete_user, name='delete_user'),
     
->>>>>>> c4b8e3a (manage users functionality for managers)
 ]

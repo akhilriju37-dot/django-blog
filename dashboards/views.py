@@ -1,13 +1,11 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from blogs.models import Blog, Category
 from django.contrib.auth.decorators import login_required
-<<<<<<< HEAD
-from .form import CategoryForm, BlogForm
-=======
+
 from .form import AddUserForm, CategoryForm, BlogForm, EditUserForm
 from django.utils.text import slugify
 from django.contrib.auth.models import User
->>>>>>> c4b8e3a (manage users functionality for managers)
+
 
 
 @login_required(login_url='login')
@@ -66,6 +64,8 @@ def add_post(request):
     if request.method == 'POST':
         form = BlogForm(request.POST, request.FILES)
         if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
             form.save()
             return redirect('posts')
     else:
@@ -74,8 +74,6 @@ def add_post(request):
         'form':form
     }
     return render(request, 'dashboards/add_posts.html', context)
-<<<<<<< HEAD
-=======
 
 
 def edit_post(request, pk):
@@ -138,4 +136,3 @@ def delete_user(request, pk):
     user = get_object_or_404(User, pk=pk)
     user.delete()
     return redirect('users')
->>>>>>> c4b8e3a (manage users functionality for managers)
